@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Página de ejemplo con estructura HTML básica" />
+  <title>Mi página</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Asegura que el video sea responsivo y se muestre correctamente en móviles */
+    .video-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* El video ocupará el ancho disponible manteniendo proporción
+       y usando object-fit para cubrir el contenedor si es necesario */
+    #webcam {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      background: #000;
+      object-fit: cover;
+      -webkit-object-fit: cover; /* iOS Safari */
+    }
+
+    /* Canvas sobrepuesto (si se usa) sincronizado con el video */
+    #overlay {
+      position: absolute;
+      pointer-events: none;
+      max-width: 640px;
+      width: 100%;
+      height: auto;
+      display: none; /* se puede mostrar si se necesita dibujar */
+    }
+
+    /* Contenedor relativo para permitir overlay posicionado */
+    .video-container {
+      position: relative;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Hola, mundo</h1>
+    <p>Esta es una plantilla HTML básica.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Sección de ejemplo</h2>
+      <p>Contenido principal va aquí.</p>
+    </section>
+
+    <!-- Contenedor para vídeo (webcam) y resultados de MobileNet -->
+    <section id="reconocimiento">
+      <h2>Reconocimiento en vídeo</h2>
+
+      <div class="video-row">
+        <!-- Video de la cámara -->
+        <video id="webcam" width="480" height="360" autoplay playsinline muted></video>
+
+        <!-- Canvas opcional para dibujar frames si se necesita -->
+        <canvas id="overlay" width="480" height="360" style="display:none;"></canvas>
+      </div>
+
+      <!-- Controles -->
+      <div class="controls">
+        <button id="startBtn">Iniciar cámara</button>
+        <button id="stopBtn" disabled>Detener cámara</button>
+      </div>
+
+      <!-- Contenedor donde se imprimirán las predicciones -->
+      <div id="results" aria-live="polite">
+        <p class="hint">Aquí se mostrarán las predicciones de MobileNet.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 — Tu nombre</p>
+  </footer>
+
+    <!-- TensorFlow.js y MobileNet -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.2.1/dist/mobilenet.min.js"></script>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
